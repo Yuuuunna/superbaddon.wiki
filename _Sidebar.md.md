@@ -1,7 +1,7 @@
 # SuperbAddon Wiki
 
 <details>
-<summary>English Documentation</summary>
+<summary>Wiki</summary>
 
 ### Start
 
@@ -49,7 +49,7 @@
 </details>
 
 <details>
-<summary>中文文档</summary>
+<summary>中文百科</summary>
 
 ### 开始
 
