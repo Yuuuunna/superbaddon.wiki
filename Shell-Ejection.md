@@ -1,21 +1,7 @@
-Shell Ejection JSON Format
-Shell Ejection 配置用于控制 SuperbAH6 如何为 SuperbWarfare 的武器、载具或弹药生成抛壳效果。
-这页只解释 Shell Ejection JSON 文件格式。
-它不负责解释击退规则。/superbah6 shell_ejection scan 当前只生成 target、ammo_override、ejection、content_control 相关字段，不会自动生成 knockback 配置。
-
-1. 文件来源
-通常通过命令生成基础配置：
-/superbah6 shell_ejection scan
-scan 生成的文件不是最终配置，只是初始模板。整合包作者需要按实际需求编辑：
-enabled
-target
-ammo_override
-ejection.by_ammo
-content_control
-
-2. JSON 顶层结构
-一个 Shell Ejection JSON 文件大致由五部分组成：
-{
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><p>下面这页可以直接保存为 GitHub Wiki 的 <code inline="">Shell-Ejection.md</code>。</p><h1>Shell Ejection JSON Format</h1><p>Shell Ejection 配置用于控制 SuperbAH6 如何为 SuperbWarfare 的武器、载具或弹药生成抛壳效果。</p><p>这页只解释 <strong>Shell Ejection JSON 文件格式</strong>。<br>它不负责解释击退规则。<code inline="">/superbah6 shell_ejection scan</code> 当前只生成 <code inline="">target</code>、<code inline="">ammo_override</code>、<code inline="">ejection</code>、<code inline="">content_control</code> 相关字段，不会自动生成 knockback 配置。</p><hr><h2>1. 文件来源</h2><p>通常通过命令生成基础配置：</p><pre><code class="language-text">/superbah6 shell_ejection scan
+</code></pre><p>scan 生成的文件不是最终配置，只是初始模板。整合包作者需要按实际需求编辑：</p><ul><li><p><code inline="">enabled</code></p></li><li><p><code inline="">target</code></p></li><li><p><code inline="">ammo_override</code></p></li><li><p><code inline="">ejection.by_ammo</code></p></li><li><p><code inline="">content_control</code></p></li></ul><hr><h2>2. JSON 顶层结构</h2><p>一个 Shell Ejection JSON 文件大致由五部分组成：</p><pre><code class="language-json">{
   "format": 5,
   "generated_by": "superbah6",
   "generated_at": "2026-05-30T12:34:07.264080400Z",
@@ -26,280 +12,20 @@ content_control
   "content_control": {},
   "rules": []
 }
-字段总览
-字段	类型	作用
-format	number	配置格式版本。当前 scan 产物为 5。
-generated_by	string	生成工具标记。通常为 superbah6。
-generated_at	string	生成时间。用于排查配置来源。
-enabled_by_default	boolean	规则默认启用状态。单条 rule 里的 enabled 优先级更高。
-owner_type	string	当前文件所属目标类型，例如 vehicle。
-owner	string	当前文件所属目标 ID，例如 superbwarfare:ah_6。
-note	string	说明文本。只给人看，不应该依赖它做逻辑判断。
-content_control	object	内容控制规则。用于 keep / recipes_only / block_load。
-rules	array	Shell Ejection 实际规则列表。
+</code></pre><h3>字段总览</h3>
+字段 | 类型 | 作用
+-- | -- | --
+format | number | 配置格式版本。当前 scan 产物为 5。
+generated_by | string | 生成工具标记。通常为 superbah6。
+generated_at | string | 生成时间。用于排查配置来源。
+enabled_by_default | boolean | 规则默认启用状态。单条 rule 里的 enabled 优先级更高。
+owner_type | string | 当前文件所属目标类型，例如 vehicle。
+owner | string | 当前文件所属目标 ID，例如 superbwarfare:ah_6。
+note | string | 说明文本。只给人看，不应该依赖它做逻辑判断。
+content_control | object | 内容控制规则。用于 keep / recipes_only / block_load。
+rules | array | Shell Ejection 实际规则列表。
 
-3. content_control
-content_control 决定这个目标内容是否保留、只禁用配方，或者尝试阻止加载。
-示例：
-{
-  "content_control": {
-    "mode": "keep",
-    "target_type": "vehicle",
-    "target": "superbwarfare:ah_6",
-    "comment": "keep this vehicle loaded"
-  }
-}
-content_control.mode
-值	含义
-keep	保留目标内容。Shell Ejection 规则仍可生效。
-recipes_only	只处理配方层面的禁用或覆写，不阻止目标注册或资源加载。
-block_load	尝试阻止目标内容加载，用于资源裁剪。
-重要区别
-recipes_only 不是资源裁剪。
-它只影响配方或玩法入口，不等于释放资源。
-block_load 才是内容级裁剪。
-如果你想让某个载具、物品或资源不再进入整合包，应使用 block_load。
-
-4. rules
-rules 是实际抛壳规则数组。
-一个文件可以有多条规则，但通常一个目标一条规则就够。不要为了“灵活”堆十几条规则；那只会让排错变成灾难。
-基础结构：
-{
-  "rules": [
-    {
-      "enabled": true,
-      "priority": 100,
-      "comment": "AH-6 shell ejection rule",
-      "target": "superbwarfare:ah_6",
-      "ammo_override": {},
-      "ejection": {}
-    }
-  ]
-}
-rule 字段
-字段	类型	作用
-enabled	boolean	是否启用该规则。
-priority	number	规则优先级。数值越高越优先。
-comment	string	说明文本，只给人看。
-target	string	当前规则作用的目标 ID。
-ammo_override	object	弹药覆盖规则。
-ejection	object	抛壳规则主体。
-
-5. ammo_override
-ammo_override 用于限制或替换目标允许使用的弹药集合。
-常见结构：
-{
-  "ammo_override": {
-    "enabled": true,
-    "policy": "replace",
-    "allowed": [
-      "mts:bullet_12_7x99mm",
-      "mts:bullet_7_62x51mm"
-    ]
-  }
-}
-ammo_override 字段
-字段	类型	作用
-enabled	boolean	是否启用弹药覆盖。
-policy	string	覆盖策略。常见为 replace。
-allowed	array	允许使用的弹药 ID 列表。
-policy: replace
-replace 表示用 allowed 列表替换原本弹药集合。
-也就是说，启用后目标只应该使用 allowed 中列出的弹药。
-allowed
-allowed 内部写弹药物品 ID。
-示例：
-"allowed": [
-  "mts:bullet_12_7x99mm",
-  "mts:bullet_7_62x51mm"
-]
-注意：
-ID 必须真实存在。
-拼写错误不会神奇修复。
-如果 ejection.by_ammo 里配置了某种弹药，但 allowed 没放它，规则关系就是错的。
-如果启用了 ammo_override.enabled = true，那么 allowed 应该和 ejection.by_ammo 保持一致。
-
-6. ejection
-ejection 是抛壳效果主体。
-当前核心结构是：
-{
-  "ejection": {
-    "by_ammo": {}
-  }
-}
-by_ammo 使用弹药 ID 作为 key。
-每一种弹药可以配置不同的弹壳、数量、概率、抛出点和速度。
-
-7. ejection.by_ammo
-示例：
-{
-  "ejection": {
-    "by_ammo": {
-      "mts:bullet_12_7x99mm": {
-        "mode": "drop",
-        "casing": "deceasedcraft:spent_12_7x99mm_casing",
-        "count": 1,
-        "chance": 1.0,
-        "pickup_delay": 20,
-        "fallback_to_drop": true,
-        "ports": [
-          {
-            "id": "right_port",
-            "offset": [0.75, 0.35, -0.25],
-            "velocity": [0.12, 0.08, 0.0],
-            "random_velocity": 0.03
-          }
-        ]
-      }
-    }
-  }
-}
-by_ammo key
-这里的 key 是弹药 ID：
-"mts:bullet_12_7x99mm": {}
-这个 ID 应该和 ammo_override.allowed 里的 ID 对应。
-错误示例：
-"12.7mm": {}
-这是垃圾配置。
-除非游戏里真的有一个物品 ID 叫 12.7mm，否则它没有任何意义。
-正确示例：
-"mts:bullet_12_7x99mm": {}
-
-8. 单个弹药抛壳配置
-每个 by_ammo 条目的结构如下：
-{
-  "mode": "drop",
-  "casing": "deceasedcraft:spent_12_7x99mm_casing",
-  "count": 1,
-  "chance": 1.0,
-  "pickup_delay": 20,
-  "fallback_to_drop": true,
-  "ports": []
-}
-字段说明
-字段	类型	作用
-mode	string	抛壳模式。通常保持 scan 生成值即可。
-casing	string	生成的弹壳物品 ID。
-count	number	每次触发生成多少个弹壳。
-chance	number	抛壳概率。1.0 表示 100%。
-pickup_delay	number	弹壳生成后的拾取延迟，单位通常按 tick 理解。
-fallback_to_drop	boolean	找不到有效端口时，是否退回到普通掉落。
-ports	array	抛壳端口列表。
-
-9. casing
-casing 是抛出的弹壳物品 ID。
-示例：
-"casing": "deceasedcraft:spent_12_7x99mm_casing"
-注意：
-必须是完整物品 ID。
-必须包含命名空间。
-不要写显示名。
-不要写翻译名。
-不要写中文名。
-错误示例：
-"casing": "12.7毫米弹壳"
-正确示例：
-"casing": "deceasedcraft:spent_12_7x99mm_casing"
-
-10. chance
-chance 控制抛壳概率。
-值	含义
-1.0	每次都抛壳
-0.5	约 50% 概率抛壳
-0.0	不抛壳
-建议：
-"chance": 1.0
-除非你明确想做“偶尔不抛壳”的效果，否则别乱改。
-调概率不是优化，通常只是制造排错噪音。
-
-11. count
-count 控制一次触发生成几个弹壳。
-示例：
-"count": 1
-不要随便写很大的数。
-错误示例：
-"count": 64
-这不是“更真实”，这是往服务器里倒垃圾实体。
-
-12. pickup_delay
-pickup_delay 控制弹壳生成后多久才能被拾取。
-示例：
-"pickup_delay": 20
-通常可以理解为约 1 秒。
-建议：
-想让弹壳像普通掉落物一样稍后可拾取，用 20。
-想让弹壳几乎立刻可拾取，可以降低。
-不建议为了视觉效果把大量弹壳长期留在地上。
-
-13. fallback_to_drop
-fallback_to_drop 控制当端口不可用时是否退回普通掉落。
-示例：
-"fallback_to_drop": true
-建议保持 true。
-原因很简单：
-端口配置错了，至少还能掉东西；如果设成 false，端口错了就可能什么都不发生，排错更麻烦。
-
-14. ports
-ports 是抛壳端口列表。
-一个端口描述一个弹壳生成位置和初速度。
-示例：
-"ports": [
-  {
-    "id": "right_port",
-    "offset": [0.75, 0.35, -0.25],
-    "velocity": [0.12, 0.08, 0.0],
-    "random_velocity": 0.03
-  }
-]
-port 字段
-字段	类型	作用
-id	string	端口名称。给人和日志看。
-offset	array[3]	相对目标的生成偏移。
-velocity	array[3]	弹壳初速度。
-random_velocity	number	额外随机速度幅度。
-
-15. offset
-offset 是三维偏移数组：
-"offset": [0.75, 0.35, -0.25]
-格式固定为：
-[x, y, z]
-常见含义：
-x：左右偏移
-y：上下偏移
-z：前后偏移
-不要写成对象。
-错误示例：
-"offset": {
-  "x": 0.75,
-  "y": 0.35,
-  "z": -0.25
-}
-正确示例：
-"offset": [0.75, 0.35, -0.25]
-
-16. velocity
-velocity 是弹壳生成时的基础速度：
-"velocity": [0.12, 0.08, 0.0]
-格式同样是：
-[x, y, z]
-不要把速度写得太大。
-这不是炮弹，是弹壳。
-
-17. random_velocity
-random_velocity 给弹壳速度增加轻微随机扰动。
-示例：
-"random_velocity": 0.03
-建议值：
-值	效果
-0.0	完全没有随机性
-0.02	很轻微
-0.03	常用
-0.05	明显散开
-0.1 以上	通常太乱
-
-18. 最小可用示例
-这是一个最小可读版本：
-{
+<hr><h2>18. 最小可用示例</h2><p>这是一个最小可读版本：</p><pre><code class="language-json">{
   "format": 5,
   "generated_by": "superbah6",
   "generated_at": "2026-05-30T12:34:07.264080400Z",
@@ -349,10 +75,7 @@ random_velocity 给弹壳速度增加轻微随机扰动。
     }
   ]
 }
-
-19. 多弹药示例
-同一个目标可以按不同弹药生成不同弹壳：
-{
+</code></pre><hr><h2>19. 多弹药示例</h2><p>同一个目标可以按不同弹药生成不同弹壳：</p><pre><code class="language-json">{
   "ejection": {
     "by_ammo": {
       "mts:bullet_12_7x99mm": {
@@ -390,63 +113,30 @@ random_velocity 给弹壳速度增加轻微随机扰动。
     }
   }
 }
-如果你这样配置，ammo_override.allowed 也应该包含这两种弹药：
-"allowed": [
+</code></pre><p>如果你这样配置，<code inline="">ammo_override.allowed</code> 也应该包含这两种弹药：</p><pre><code class="language-json">"allowed": [
   "mts:bullet_12_7x99mm",
   "mts:bullet_7_62x51mm"
 ]
-
-20. 常见错误
-错误 1：把 knockback 写进 ejection
-错误：
-{
+</code></pre><hr><h2>20. 常见错误</h2><h3>错误 1：把 knockback 写进 ejection</h3><p>错误：</p><pre><code class="language-json">{
   "ejection": {
     "knockback": {}
   }
 }
-Shell Ejection 不负责击退。
-scan 也不会自动生成 knockback。
-击退规则应该放在独立 knockback 配置里，或者作为 rule 的同级字段处理，不能塞进 ejection 或 ammo_override 里。
-
-错误 2：by_ammo 和 allowed 不一致
-错误：
-"allowed": [
+</code></pre><p>Shell Ejection 不负责击退。<br>scan 也不会自动生成 knockback。</p><p>击退规则应该放在独立 knockback 配置里，或者作为 rule 的同级字段处理，不能塞进 <code inline="">ejection</code> 或 <code inline="">ammo_override</code> 里。</p><hr><h3>错误 2：by_ammo 和 allowed 不一致</h3><p>错误：</p><pre><code class="language-json">"allowed": [
   "mts:bullet_12_7x99mm"
 ],
 "by_ammo": {
   "mts:bullet_7_62x51mm": {}
 }
-这就是配置自相矛盾。
-如果启用了 ammo_override.enabled = true 且 policy = replace，那么 allowed 和 by_ammo 至少应该覆盖同一批你想支持的弹药。
-
-错误 3：缺少命名空间
-错误：
-"casing": "spent_12_7x99mm_casing"
-正确：
-"casing": "deceasedcraft:spent_12_7x99mm_casing"
-Minecraft 资源 ID 必须带命名空间。
-别指望加载器猜。
-
-错误 4：数组长度不对
-错误：
-"offset": [0.75, 0.35]
-正确：
-"offset": [0.75, 0.35, -0.25]
-offset 和 velocity 都必须是 3 个数字。
-
-错误 5：为了视觉效果生成太多掉落物
-错误：
-"count": 16,
+</code></pre><p>这就是配置自相矛盾。</p><p>如果启用了 <code inline="">ammo_override.enabled = true</code> 且 <code inline="">policy = replace</code>，那么 <code inline="">allowed</code> 和 <code inline="">by_ammo</code> 至少应该覆盖同一批你想支持的弹药。</p><hr><h3>错误 3：缺少命名空间</h3><p>错误：</p><pre><code class="language-json">"casing": "spent_12_7x99mm_casing"
+</code></pre><p>正确：</p><pre><code class="language-json">"casing": "deceasedcraft:spent_12_7x99mm_casing"
+</code></pre><p>Minecraft 资源 ID 必须带命名空间。<br>别指望加载器猜。</p><hr><h3>错误 4：数组长度不对</h3><p>错误：</p><pre><code class="language-json">"offset": [0.75, 0.35]
+</code></pre><p>正确：</p><pre><code class="language-json">"offset": [0.75, 0.35, -0.25]
+</code></pre><p><code inline="">offset</code> 和 <code inline="">velocity</code> 都必须是 3 个数字。</p><hr><h3>错误 5：为了视觉效果生成太多掉落物</h3><p>错误：</p><pre><code class="language-json">"count": 16,
 "chance": 1.0
-这会制造大量实体。
-服务器 TPS 掉了之后，不要怪 Forge。
-建议：
-"count": 1,
+</code></pre><p>这会制造大量实体。<br>服务器 TPS 掉了之后，不要怪 Forge。</p><p>建议：</p><pre><code class="language-json">"count": 1,
 "chance": 1.0
-
-21. 推荐编辑流程
-正确流程：
-1. 运行 /superbah6 shell_ejection scan
+</code></pre><hr><h2>21. 推荐编辑流程</h2><p>正确流程：</p><pre><code class="language-text">1. 运行 /superbah6 shell_ejection scan
 2. 找到生成的目标 JSON
 3. 确认 owner_type / owner / target 是否正确
 4. 设置 content_control.mode
@@ -456,18 +146,6 @@ offset 和 velocity 都必须是 3 个数字。
 8. 检查 casing 物品 ID 是否真实存在
 9. 检查 offset / velocity 是否为 3 个数字
 10. 重启游戏或服务器测试
-不要一边改十个字段一边测试。
-一次只改一类问题，否则你根本不知道是哪一步弄坏的。
-
-22. 推荐约束
-为了配置长期可维护，建议遵守这些规则：
-一个目标一个 JSON 文件。
-一个 rule 解决一个目标。
-ammo_override.allowed 和 ejection.by_ammo 保持同步。
-不要把 knockback 写进 Shell Ejection。
-不要滥用 count。
-不要用显示名、中文名或翻译 key 当物品 ID。
-不确定字段含义时，保留 scan 生成值。
-Shell Ejection 配置的目的不是炫技。
-它应该做到一件事：
-目标使用指定弹药时，稳定、可预测、低成本地生成正确弹壳。
+</code></pre><p>不要一边改十个字段一边测试。<br>一次只改一类问题，否则你根本不知道是哪一步弄坏的。</p><hr><h2>22. 推荐约束</h2><p>为了配置长期可维护，建议遵守这些规则：</p><ol><li><p>一个目标一个 JSON 文件。</p></li><li><p>一个 rule 解决一个目标。</p></li><li><p><code inline="">ammo_override.allowed</code> 和 <code inline="">ejection.by_ammo</code> 保持同步。</p></li><li><p>不要把 knockback 写进 Shell Ejection。</p></li><li><p>不要滥用 <code inline="">count</code>。</p></li><li><p>不要用显示名、中文名或翻译 key 当物品 ID。</p></li><li><p>不确定字段含义时，保留 scan 生成值。</p></li></ol><p>Shell Ejection 配置的目的不是炫技。<br>它应该做到一件事：<br><strong>目标使用指定弹药时，稳定、可预测、低成本地生成正确弹壳。</strong></p><p>这版按当前 <code inline="">format: 5</code> 的 scan 结构写，适合先放 Wiki。后续如果源码里 <code inline="">mode</code> 的合法枚举值已经固定，应该再补一个“mode 取值表”。</p></body></html><!--EndFragment-->
+</body>
+</html>
