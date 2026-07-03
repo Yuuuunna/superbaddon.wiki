@@ -1,6 +1,7 @@
-# SuperbAH6 Wiki
+# SuperbAddon Wiki
 
-## English
+<details>
+<summary>English Documentation</summary>
 
 ### Start
 
@@ -45,9 +46,10 @@
 * [[Design Notes](https://chatgpt.com/g/g-p-6a1858ae041c819182d377eb113e10e4-zhuo-yue-qian-xian-fu-shu-kai-fa/c/Design-Notes)](Design-Notes)
 * [[Data Format Versions](https://chatgpt.com/g/g-p-6a1858ae041c819182d377eb113e10e4-zhuo-yue-qian-xian-fu-shu-kai-fa/c/Data-Format-Versions)](Data-Format-Versions)
 
----
+</details>
 
-## 中文
+<details>
+<summary>中文文档</summary>
 
 ### 开始
 
@@ -91,3 +93,5 @@
 
 * [[设计说明](https://chatgpt.com/g/g-p-6a1858ae041c819182d377eb113e10e4-zhuo-yue-qian-xian-fu-shu-kai-fa/c/Design-Notes-ZH)](Design-Notes-ZH)
 * [[数据格式版本](https://chatgpt.com/g/g-p-6a1858ae041c819182d377eb113e10e4-zhuo-yue-qian-xian-fu-shu-kai-fa/c/Data-Format-Versions-ZH)](Data-Format-Versions-ZH)
+
+</details>
