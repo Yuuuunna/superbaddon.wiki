@@ -1,6 +1,6 @@
 # Configuration Overview
 
-[[配置总览|简体中文]] | [[Home|Home]]
+[[配置总览] | [[Home|Home]]
 
 SuperbAddon uses several independent JSON configuration systems instead of one large configuration file.
 
