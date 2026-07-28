@@ -66,7 +66,7 @@
 
 ### 功能规则
 
-* [[Content-Control-ZH|内容控制]]
+* [[内容控制|内容控制]]
 * [[Shell-Ejection-ZH|抛壳配置]]
 * [[Knockback-ZH|击退配置]]
 * [[Vehicle-Recipe-Override-ZH|载具配方覆写]]
