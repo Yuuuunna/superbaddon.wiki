@@ -54,44 +54,44 @@
 ### 开始
 
 * [[首页|首页]]
-* [[Installation-ZH|安装]]
-* [[Quick-Start-ZH|快速开始]]
-* [[FAQ-ZH|常见问题]]
+* [[安装|安装]]
+* [[快速开始|快速开始]]
+* [[常见问题|常见问题]]
 
 ### 配置
 
 * [[配置总览|配置总览]]
-* [[Config-Directory-Structure-ZH|配置目录结构]]
-* [[Common-Configuration-ZH|通用配置]]
+* [[配置目录结构|配置目录结构]]
+* [[通用配置|通用配置]]
 
 ### 功能规则
 
 * [[内容控制|内容控制]]
-* [[Shell-Ejection-ZH|抛壳配置]]
-* [[Knockback-ZH|击退配置]]
-* [[Vehicle-Recipe-Override-ZH|载具配方覆写]]
+* [[抛壳配置|抛壳配置]]
+* [[击退配置|击退配置]]
+* [[载具配方覆写|载具配方覆写]]
 
 ### 命令
 
-* [[Command-Reference-ZH|命令参考]]
-* [[Shell-Ejection-Scan-ZH|抛壳扫描命令]]
+* [[命令参考|命令参考]]
+* [[抛壳扫描命令|抛壳扫描命令]]
 
 ### 整合包作者指南
 
-* [[Resource-Trimming-Guide-ZH|资源裁剪指南]]
-* [[Recipe-Blocking-Guide-ZH|配方禁用指南]]
-* [[Recommended-Workflow-ZH|推荐工作流]]
+* [[资源裁剪指南|资源裁剪指南]]
+* [[配方禁用指南|配方禁用指南]]
+* [[推荐工作流|推荐工作流]]
 
 ### 支持
 
-* [[Troubleshooting-ZH|故障排查]]
-* [[Compatibility-ZH|兼容性]]
-* [[Known-Issues-ZH|已知问题]]
-* [[Changelog-ZH|更新日志]]
+* [[故障排查|故障排查]]
+* [[兼容性|兼容性]]
+* [[已知问题|已知问题]]
+* [[更新日志|更新日志]]
 
 ### 开发
 
-* [[Design-Notes-ZH|设计说明]]
-* [[Data-Format-Versions-ZH|数据格式版本]]
+* [[设计说明|设计说明]]
+* [[数据格式版本|数据格式版本]]
 
 </details>
