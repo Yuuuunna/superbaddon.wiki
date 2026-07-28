@@ -60,7 +60,7 @@
 
 ### 配置
 
-* [[Configuration-ZH|配置总览]]
+* [[配置总览|配置总览]]
 * [[Config-Directory-Structure-ZH|配置目录结构]]
 * [[Common-Configuration-ZH|通用配置]]
 
