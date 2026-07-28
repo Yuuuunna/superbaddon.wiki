@@ -1,6 +1,6 @@
 # Content Control
 
-[简体中文](Content-Control-ZH) | [Configuration](Configuration)
+[简体中文](内容控制) | [Configuration](Configuration)
 
 Content Control lets pack authors control unwanted SuperbWarfare items, vehicles, blocks, and ore generation from one JSON file.
 
