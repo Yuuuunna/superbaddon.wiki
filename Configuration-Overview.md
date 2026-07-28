@@ -1,6 +1,6 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Configuration Overview</h1><p><strong>Language:</strong> English | [[Configuration-ZH|简体中文]]</p><p>SuperbAddon uses JSON configuration files and data-driven rule files. All user-editable configuration is stored under:</p><pre><code class="language-text">config/superbaddon/
+<!--StartFragment--><html><head></head><body><h1>Configuration Overview</h1><p><strong>Language:</strong> English | [[配置总览|简体中文]]</p><p>SuperbAddon uses JSON configuration files and data-driven rule files. All user-editable configuration is stored under:</p><pre><code class="language-text">config/superbaddon/
 </code></pre><p>The files are created automatically when the game or server starts. Shell Ejection scan output is created when the scan command is executed.</p><hr><h2>Configuration Directory</h2><pre><code class="language-text">config/
 └── superbaddon/
     ├── content_control.json
