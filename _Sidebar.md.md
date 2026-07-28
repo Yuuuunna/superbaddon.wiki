@@ -53,7 +53,7 @@
 
 ### 开始
 
-* [[Home-ZH|首页]]
+* [[首页|首页]]
 * [[Installation-ZH|安装]]
 * [[Quick-Start-ZH|快速开始]]
 * [[FAQ-ZH|常见问题]]
