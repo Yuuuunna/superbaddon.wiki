@@ -1,6 +1,6 @@
-# SuperbAH6 Wiki
+# SuperbAddon Wiki
 
-SuperbAH6 is an addon for SuperbWarfare on Minecraft Forge 1.20.1.
+SuperbAddon is an addon for SuperbWarfare on Minecraft Forge 1.20.1.
 
 This wiki documents installation, configuration, content trimming, shell ejection rules, knockback rules, and vehicle recipe overrides.
 
